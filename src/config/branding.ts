@@ -1,10 +1,9 @@
 /**
  * Client branding — same path on every branch, content differs per branch.
- * master: neutral defaults. diggibyte / etex: override on those branches.
  */
 export const branding = {
-  clientId: "default",
+  clientId: "etex",
   appName: "Aladdin",
-  primaryColor: "#2563eb",
-  secondaryColor: "#1e40af",
+  primaryColor: "#2d6a4f",
+  secondaryColor: "#1b4332",
 } as const;

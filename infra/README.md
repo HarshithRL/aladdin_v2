@@ -1,7 +1,5 @@
-# Infrastructure
+# Infrastructure — Etex
 
-Deployment and CI configuration per client branch.
+Deployment and CI configuration for the Etex client.
 
-- `master`: neutral / shared templates
-- `diggibyte`: Diggibyte-specific pipelines and deploy targets
-- `etex`: Etex-specific pipelines and deploy targets
+Add Etex-specific pipelines, Azure/App Service targets, and secrets references here.
