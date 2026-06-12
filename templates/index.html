@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }} — Enterprise AI Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark"><i class="ti ti-hexagon-letter-a"></i></div>
+        <div class="brand-text">
+          <div class="brand-title">{{ app_name }}</div>
+          <div class="brand-sub">Enterprise AI</div>
+        </div>
+      </div>
+
+      <div class="org-selector">
+        <i class="ti ti-building"></i>
+        <span>Acme Corp</span>
+        <i class="ti ti-chevron-down org-caret"></i>
+      </div>
+
+      <div class="search">
+        <i class="ti ti-search"></i>
+        <input type="text" placeholder="Search modules…" />
+      </div>
+
+      <div class="header-spacer"></div>
+
+      <div class="env-badge"><i class="ti ti-circle-filled"></i> Production</div>
+      <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i></button>
+      <div class="avatar">{{ user.name[0] }}</div>
+    </header>
+
+    <!-- Body: sidebar + main -->
+    <div class="body">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <p class="nav-group-label">Workspace</p>
+        {% for item in nav_workspace %}
+        <a class="nav-item {% if item.active %}active{% endif %}" href="#">
+          <i class="ti {{ item.icon }}"></i><span>{{ item.label }}</span>
+        </a>
+        {% endfor %}
+
+        <p class="nav-group-label nav-group-label-spaced">Administration</p>
+        {% for item in nav_admin %}
+        <a class="nav-item {% if item.active %}active{% endif %}" href="#">
+          <i class="ti {{ item.icon }}"></i><span>{{ item.label }}</span>
+        </a>
+        {% endfor %}
+      </aside>
+
+      <!-- Main content -->
+      <main class="content">
+        <div class="welcome-row">
+          <h2 class="welcome-title">Welcome back, {{ user.name }}</h2>
+          <span class="role-badge"><i class="ti ti-shield-check"></i> {{ user.role }}</span>
+        </div>
+        <p class="welcome-sub">
+          You have access to 4 of 6 modules. 3 access requests are awaiting your review.
+        </p>
+
+        <!-- KPI tiles -->
+        <div class="kpi-grid">
+          {% for k in kpis %}
+          <div class="kpi-tile">
+            <div class="kpi-icon"><i class="ti {{ k.icon }}"></i></div>
+            <div class="kpi-value">{{ k.value }}</div>
+            <div class="kpi-label">{{ k.label }}</div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Modules section -->
+        <div class="section-head">
+          <h3 class="section-title">Your modules</h3>
+          <a class="section-link" href="#">Browse catalog ({{ modules|length }}) <i class="ti ti-arrow-right"></i></a>
+        </div>
+
+        <div class="module-grid">
+          {% for m in modules %}
+          <div class="module-card">
+            <div class="module-top">
+              <div class="module-icon tint-{{ m.tint }}"><i class="ti {{ m.icon }}"></i></div>
+              {% if m.status == "Active" %}
+              <span class="status status-active"><i class="ti ti-circle-filled"></i> Active</span>
+              {% elif m.status == "Beta" %}
+              <span class="status status-beta"><i class="ti ti-flask"></i> Beta</span>
+              {% else %}
+              <span class="status status-locked"><i class="ti ti-lock"></i> No access</span>
+              {% endif %}
+            </div>
+            <div class="module-name">{{ m.name }}</div>
+            <div class="module-subtitle">{{ m.subtitle }}</div>
+            <p class="module-desc">{{ m.description }}</p>
+            {% if m.status == "No access" %}
+            <button class="btn btn-ghost module-action">Request</button>
+            {% else %}
+            <button class="btn btn-primary module-action">Launch</button>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Access requests panel -->
+        <div class="panel">
+          <div class="panel-head">
+            <i class="ti ti-user-check"></i>
+            <span>Access requests awaiting your approval</span>
+          </div>
+          {% for r in requests %}
+          <div class="request-row">
+            <div class="request-info">
+              <div class="request-avatar">{{ r.who[0] }}</div>
+              <span class="request-text">{{ r.who }} <i class="ti ti-arrow-right request-arrow"></i> {{ r.target }}</span>
+            </div>
+            <div class="request-actions">
+              <button class="btn btn-ghost btn-sm">Deny</button>
+              <button class="btn btn-primary btn-sm">Approve</button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

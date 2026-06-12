@@ -1,0 +1,30 @@
+Flask==3.1.3
+Jinja2==3.1.6
+Werkzeug==3.1.8
+
+
+# ==== old ====
+langchain-openai
+databricks-sdk
+python-dotenv
+langchain
+langgraph
+mlflow                # ResponsesAgent, Responses helpers, set_model (agent.py)
+pydantic                # required by ResponsesAgent                 # UI workspace shell (agent_server/ui)
+asgiref                 # WsgiToAsgi adapter to mount Flask under FastAPI
+google-auth 
+google-auth-oauthlib 
+google-auth-httplib2 
+google-api-python-client
+msal 
+requests
+openpyxl                # used by agent_server.core.control_metadata to read
+                        # the control metadata repository xlsx
+matplotlib              # chart rendering for document_generator_tool (PDF/DOCX)
+reportlab               # PDF rendering for document_generator_tool
+python-docx             # DOCX rendering for document_generator_tool
+sqlalchemy              # ORM + dialect/URL backend abstraction (src/database)
+alembic                 # schema migrations for swappable backend (dormant until used)
+# psycopg[binary]       # enable for the PostgreSQL backend
+# pymysql               # enable for the MySQL / MariaDB backend
+databricks-sql-connector
